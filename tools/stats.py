@@ -59,19 +59,20 @@ def draw(stats, name, D):
                 i += 1
             x += w
     suffix = "-mobile" if name == "mobile" else ""
-    with open(f"{ROOT}/tools/stats{suffix}.template.svg", encoding="utf-8") as f:
-        t = f.read()
     label = ", ".join(f"{v:,} {q}" for q, v in stats.items())
-    t = t.replace("@LABEL@", label).replace("@NUMBERS@", out).replace("@DIGITS@", defs).replace("@CSS@", css)
-    with open(f"{ROOT}/assets/stats{suffix}.svg", "w", encoding="utf-8", newline="\n") as f:
-        f.write(t)
+    for theme in ("crimson", "ivory"):
+        with open(f"{ROOT}/tools/templates/{theme}-stats{suffix}.svg", encoding="utf-8") as f:
+            t = f.read()
+        t = t.replace("@LABEL@", label).replace("@NUMBERS@", out).replace("@DIGITS@", defs).replace("@CSS@", css)
+        with open(f"{ROOT}/assets/{theme}/stats{suffix}.svg", "w", encoding="utf-8", newline="\n") as f:
+            f.write(t)
 
 
 if __name__ == "__main__":
     stats = collect()
     if not stats["works"]:
         sys.exit("No repositories came back; keeping the old numbers.")
-    with open(f"{ROOT}/tools/digits.json") as f:
+    with open(f"{ROOT}/tools/templates/digits.json") as f:
         D = json.load(f)
     for name in D["slots"]:
         draw(stats, name, D)

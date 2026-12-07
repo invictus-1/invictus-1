@@ -16,10 +16,7 @@ FONTS = {
     "kanji": "C:/Windows/Fonts/NotoSerifJP-VF.ttf",
 }
 
-BLACK = "#080506"
-CREAM, MUTED = "#f3e6c8", "#c4ad84"
 GOLD, GOLD_LT, GOLD_DK = "#d4a546", "#ffe9a8", "#7d5518"
-RED, ROSE = "#a80f20", "#ff8d87"
 
 
 def n(v):
@@ -79,8 +76,8 @@ def wrap(text, size, maxw, font="roman"):
 BASE_DEFS = """
 <linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".28" stop-color="#e6bd5f"/><stop offset=".5" stop-color="#b07c29"/><stop offset=".56" stop-color="#f7d988"/><stop offset="1" stop-color="#a87427"/></linearGradient>
 <linearGradient id="auD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe3a0"/><stop offset=".25" stop-color="#b17d2a"/><stop offset=".5" stop-color="#ffefb9"/><stop offset=".75" stop-color="#96681f"/><stop offset="1" stop-color="#eac76e"/></linearGradient>
-<radialGradient id="seal" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#d81f34"/><stop offset=".5" stop-color="#98101f"/><stop offset="1" stop-color="#43060e"/></radialGradient>
-<radialGradient id="ruby" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#ff8f95"/><stop offset=".3" stop-color="#e2263a"/><stop offset="1" stop-color="#5c0712"/></radialGradient>
+<radialGradient id="seal" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="@s0"/><stop offset=".5" stop-color="@s1"/><stop offset="1" stop-color="@s2"/></radialGradient>
+<radialGradient id="ruby" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="@g0"/><stop offset=".3" stop-color="@g1"/><stop offset="1" stop-color="@g2"/></radialGradient>
 <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fffbe6" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 """
 
@@ -92,14 +89,21 @@ TWINKLE = (
 
 
 class Svg:
-    def __init__(self, w, h, label):
+    def __init__(self, w, h, label, theme, surface="dark"):
         self.w, self.h, self.label = w, h, label
-        self.defs, self.css, self.body, self.glyphs = [BASE_DEFS], [TWINKLE], [], {}
+        self.c, self.marble = theme[surface], surface == "marble"
+        base = BASE_DEFS
+        for i in range(3):
+            base = base.replace(f"@s{i}", theme["seal"][i]).replace(f"@g{i}", theme["gem"][i])
+        if self.marble:  # purple lettering for pale backgrounds
+            base += ('<linearGradient id="ti" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f3bd8"/>'
+                     '<stop offset=".5" stop-color="#5a169f"/><stop offset="1" stop-color="#3f0c7a"/></linearGradient>')
+        self.defs, self.css, self.body, self.glyphs = [base], [TWINKLE, f".gl{{fill:{theme['facet']}}}"], [], {}
 
     def add(self, *s):
         self.body.extend(s)
 
-    def text(self, x, y, s, size, font="roman", fill=CREAM, anchor="start", track=0):
+    def text(self, x, y, s, size, font="roman", fill="#fff", anchor="start", track=0):
         """Body text: shared glyph outlines. Returns markup."""
         f = Font.get(font)
         pos, w = f.layout(s, size, track)
@@ -156,7 +160,7 @@ def frame(s, r=16, dur=9, delay=0, m=3):
     p = plaque(w, h, r, 0, m, m)
     s.css.append(f"@keyframes run{{to{{stroke-dashoffset:-1000}}}}.run{{animation:run {dur}s linear {n(-delay)}s infinite}}")
     s.add(f'<path d="{p}" fill="none" stroke="url(#auD)" stroke-width="2.4"/>',
-          f'<path d="{plaque(w, h, r, 6, m, m)}" fill="none" stroke="{GOLD}" stroke-opacity=".5" stroke-width=".8"/>',
+          f'<path d="{plaque(w, h, r, 6, m, m)}" fill="none" stroke="{s.c["line"]}" stroke-opacity=".5" stroke-width=".8"/>',
           '<g class="mo" fill="none">'
           + "".join(f'<path class="run" pathLength="1000" d="{p}" stroke="{c}" stroke-opacity="{o}" stroke-width="{sw}" '
                     f'stroke-dasharray="0 {60 - ln // 2} {ln} {940 - ln // 2}"/>'
@@ -230,7 +234,7 @@ def gem(x, y, r):
     q = r * .5
     return (f'<g transform="translate({n(x)} {n(y)})"><path d="M0 {n(-r - 2)}L{n(r + 2)} 0L0 {n(r + 2)}L{n(-r - 2)} 0Z" fill="url(#auD)"/>'
             f'<path d="M0 {n(-r)}L{n(r)} 0L0 {n(r)}L{n(-r)} 0Z" fill="url(#ruby)"/>'
-            f'<path class="gl" d="M0 {n(-r)}L{n(-q)} {n(-q * .1)}L0 {n(-q * .5)}L{n(q)} {n(-q * .1)}Z" fill="#ffc2c4" opacity=".5"/></g>')
+            f'<path class="gl" d="M0 {n(-r)}L{n(-q)} {n(-q * .1)}L0 {n(-q * .5)}L{n(q)} {n(-q * .1)}Z" opacity=".5"/></g>')
 
 
 def crown(cx, cy, w):
@@ -279,7 +283,7 @@ def laurel(cx, cy, R, leaves=11, a0=100, a1=222):
     return o
 
 
-def embers(s, count, seed, zones):
+def embers(s, count, seed, zones, colours):
     """Gold dust drifting upwards. `zones` are the columns it may use, so it keeps clear of text."""
     rnd = random.Random(seed)
     s.css.append(f"@keyframes em{{0%{{transform:translate(0,0);opacity:0}}12%{{opacity:.95}}70%{{opacity:.6}}"
@@ -288,7 +292,7 @@ def embers(s, count, seed, zones):
     for _ in range(count):
         dur = rnd.uniform(9, 19)
         o += (f'<circle class="em" cx="{s.w * rnd.uniform(*rnd.choice(zones)):.0f}" cy="{s.h * rnd.uniform(.75, 1.02):.0f}" r="{rnd.uniform(.6, 1.9):.1f}" '
-              f'fill="{rnd.choice(["#ffe9a8", "#f1c65a", "#ff6b5a"])}" style="animation-duration:{dur:.1f}s;animation-delay:-{rnd.uniform(0, dur):.1f}s"/>')
+              f'fill="{rnd.choice(colours)}" style="animation-duration:{dur:.1f}s;animation-delay:-{rnd.uniform(0, dur):.1f}s"/>')
     s.add(o + "</g>")
 
 

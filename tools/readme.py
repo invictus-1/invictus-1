@@ -1,7 +1,11 @@
-"""Writes README.md from the lists in build.py."""
+"""Writes README.md from the lists in build.py, showing the theme named in theme.json."""
+import json
+
 from build import APPS, ARMS, ROOT
 
 U = "https://github.com/invictus-1"
+with open(f"{ROOT}/theme.json") as f:
+    THEME = json.load(f)["theme"]
 
 
 def pic(name, width, alt):
@@ -42,4 +46,4 @@ md = f"""<p align="center">{pic("hero", 846, "Invictus. Fit for a king. Free for
 <p align="center">{pic("footer", 834, "I am the captain of my soul. W. E. Henley, Invictus.")}</p>
 """
 with open(f"{ROOT}/README.md", "w", encoding="utf-8", newline="\n") as f:
-    f.write(md)
+    f.write(md.replace('"assets/', f'"assets/{THEME}/'))

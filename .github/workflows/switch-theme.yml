@@ -1,0 +1,30 @@
+name: Switch theme
+on:
+  workflow_dispatch:
+    inputs:
+      theme:
+        description: Which theme?
+        type: choice
+        default: other
+        options: [other, crimson, ivory]
+permissions:
+  contents: write
+concurrency: profile
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 tools/switch.py "$THEME"
+        env:
+          THEME: ${{ inputs.theme }}
+      - name: Save
+        run: |
+          git add README.md theme.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Switch theme"
+          git push

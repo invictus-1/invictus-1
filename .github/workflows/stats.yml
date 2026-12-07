@@ -1,23 +1,27 @@
-name: Daily stats
+name: Daily stats and theme
 on:
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
 permissions:
   contents: write
+concurrency: profile
 jobs:
-  stats:
+  daily:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 tools/switch.py auto
       - run: python3 tools/stats.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - name: Save new numbers
+      - name: Save
         run: |
-          git add assets
+          git add assets README.md theme.json
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update stats"
+          git commit -m "Daily update"
           git push
