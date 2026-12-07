@@ -4,9 +4,9 @@ import json
 import math
 import os
 
+import japan
 from kit import (GOLD, GOLD_LT, Font, Svg, SVGPathPen, corners, crown, embers, frame, gem, laurel, n, plaque, rosette,
                  sheen, width, wrap)
-from palace import column, marble, petals, sunburst
 from themes import THEMES
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -37,11 +37,6 @@ def out(name):
     return f"{ROOT}/assets/{T['name']}/{name}.svg"
 
 
-def panel(w, h, label):
-    """A main panel: lacquer in crimson, marble in ivory."""
-    return Svg(w, h, label, T, T["panels"])
-
-
 def lacquer(s, r=16, cx=.5, cy=.35, glow=.75):
     p = plaque(s.w - 6, s.h - 6, r, 0, 3, 3)
     a, b, c = T["bg"]
@@ -69,17 +64,8 @@ def rosettes(s, cx, cy, R, k=18, opacity=.4, dur=140):
                  ".rr{animation:ro %ds linear infinite reverse}" % (dur, int(dur * 1.3)))
     outer = "".join(f'<path d="{rosette(R * (1 - i * .075), k, .13)}" transform="rotate({n(i * 180 / k)})"/>' for i in range(4))
     inner = rosette(R * .72, k + 5, .22)
-    if s.marble:
-        opacity = min(1, opacity * 1.5)
     s.add(f'<g clip-path="url(#pl)"><g transform="translate({n(cx)} {n(cy)})" fill="none" stroke="{s.c["line"]}" stroke-width=".6" opacity="{n(opacity)}">'
           f'<g class="ro">{outer}</g><g class="rr"><path d="{inner}"/><path d="{inner}" transform="rotate({n(180 / (k + 5))})"/></g></g></g>')
-
-
-def drift(s, count, seed, zones):
-    if s.marble:
-        petals(s, round(count * .7), seed, zones, T["dust"])
-    else:
-        embers(s, count, seed, zones, T["dust"])
 
 
 def rule(s, cx, y, half, gap=14):
@@ -102,35 +88,22 @@ def engraved(s, d):
 
 def hero(mobile):
     w, h = (420, 470) if mobile else (846, 452)
-    s = panel(w, h, "Invictus. Fit for a king. Free for everyone.")
+    s = Svg(w, h, "Invictus. Fit for a king. Free for everyone.", T)
     c = s.c
     cx, cy = w / 2, 142 if mobile else 138
-    pillars = s.marble and not mobile
-    if s.marble:
-        marble(s, 24, 5, (cx, h * .72, w * .42, h * .34),
-               (("tl", .34, .42), ("tr", .3, .36)) if mobile else (("tl", .3, .52), ("br", .28, .5), ("tr", .26, .4), ("bl", .22, .34)))
-    else:
-        lacquer(s, 24, .5, cy / h, .62)
-        damask(s, .22 if mobile else .34)
+    lacquer(s, 24, .5, cy / h, .62)
+    damask(s, .22 if mobile else .34)
     rosettes(s, cx, cy, 205 if mobile else 250, 24, .3)
-    if pillars:
-        for x in (74, w - 74):
-            column(s, x, 34, h - 22, 46)
-    drift(s, 20 if mobile else 34, 7, ((.03, .09), (.9, .93)) if mobile else ((.03, .16), (.82, .95)))
+    embers(s, 20 if mobile else 34, 7, ((.03, .09), (.9, .93)) if mobile else ((.03, .16), (.82, .95)), T["dust"])
     frame(s, 24, 11)
-    if not pillars:
-        corners(s, 66 if mobile else 112, 14, .95)
+    corners(s, 66 if mobile else 112, 14, .95)
 
     # crest
     s.defs.append(f'<radialGradient id="halo"><stop offset="0" stop-color="{T["halo"]}" stop-opacity=".55"/><stop offset="1" stop-color="{T["halo"]}" stop-opacity="0"/></radialGradient>')
     s.css.append("@keyframes ha{50%{opacity:.45}}.ha{animation:ha 5s ease-in-out infinite}"
                  "@keyframes fl{50%{transform:translateY(-3px)}}.fl{animation:fl 6s ease-in-out infinite}")
     s.add(f'<circle class="ha" cx="{cx}" cy="{cy}" r="125" fill="url(#halo)"/>')
-    if s.marble:
-        s.css.append("@keyframes sb{to{transform:rotate(360deg)}}.sb{animation:sb 90s linear infinite}")
-        s.add(sunburst(cx, cy + 14, 47, 93))
-    else:
-        s.add(laurel(cx, cy + 12, 76, 11, 98, 218))
+    s.add(laurel(cx, cy + 12, 76, 11, 98, 218))
     seal(s, cx, cy + 14, 50)
     engraved(s, s.outline(cx, cy + 10, "無", 35, "kanji") + s.outline(cx, cy + 45, "敗", 35, "kanji"))
     s.add(f'<g class="fl">{crown(cx, cy - 44, 84)}</g>')
@@ -163,7 +136,7 @@ def hero(mobile):
         wa, wb, wc = width(kj, 18, "kanji"), width(name, 14, "bold", 3), width(mean, 17, "italic")
         x = cx - (wa + wb + wc + 24) / 2
         s.add(f'<g class="cy c{i}" style="animation-delay:{i * step:.1f}s">' + s.text(x, ty + 1, kj, 18, "kanji", c["kanji"])
-              + s.text(x + wa + 12, ty, name, 14, "bold", c["gold"] if s.marble else GOLD_LT, track=3)
+              + s.text(x + wa + 12, ty, name, 14, "bold", GOLD_LT, track=3)
               + s.text(x + wa + wb + 24, ty, mean, 17, "italic", c["muted"]) + "</g>")
     return s.save(out("hero" + ("-mobile" if mobile else "")))
 
@@ -184,12 +157,9 @@ def heading(slug, title):
 
 def app_card(i, app):
     repo, name, kj, mean, desc, tech = app
-    s = panel(274, 372, f"{name.title()}: {desc}")
+    s = Svg(274, 372, f"{name.title()}: {desc}", T)
     cx, cy = 137, 114
-    if s.marble:
-        marble(s, 18, 20 + i, (cx, 280, 135, 100), (("tl", .4, .4), ("tr", .3, .46)) if i % 2 else (("tr", .4, .4), ("tl", .3, .46)))
-    else:
-        lacquer(s, 18, .5, cy / 372, .6)
+    lacquer(s, 18, .5, cy / 372, .6)
     rosettes(s, cx, cy, 104, 10 + i * 2, .5, 90)
     frame(s, 18, 9, i)
     corners(s, 40, 13, .9)
@@ -249,16 +219,12 @@ def radar(s, cx, cy, R):
 
 def feature(mobile):
     w, h = (420, 610) if mobile else (834, 324)
-    s = panel(w, h, "FA Remastered: a new 64-bit engine for Supreme Commander: Forged Alliance")
+    s = Svg(w, h, "FA Remastered: a new 64-bit engine for Supreme Commander: Forged Alliance", T)
     c = s.c
     rx, ry, R = (210, 168, 112) if mobile else (652, 170, 112)
-    if s.marble:
-        marble(s, 20, 41, (210, 440, 210, 150) if mobile else (265, 165, 290, 160),
-               (("tl", .36, .3), ("tr", .3, .4)) if mobile else (("br", .32, .55), ("tr", .36, .4)))
-    else:
-        lacquer(s, 20, rx / w, ry / h, .6)
+    lacquer(s, 20, rx / w, ry / h, .6)
     rosettes(s, rx, ry, 178, 20, .34, 120)
-    drift(s, 14, 3, ((.03, .08), (.9, .93)) if mobile else ((.57, .95),))
+    embers(s, 14, 3, ((.03, .08), (.9, .93)) if mobile else ((.57, .95),), T["dust"])
     frame(s, 20, 10)
     corners(s, 54, 15, .95)
     radar(s, rx, ry, R)
@@ -299,11 +265,8 @@ ICONS = {  # @ is the engraving colour
 
 def arm_card(i, arm):
     repo, name, sub, desc, icon = arm
-    s = panel(412, 138, f"{name}: {desc}")
-    if s.marble:
-        marble(s, 14, 60 + i, (268, 69, 165, 80), (("tl", .27, .7),) if i % 2 else (("bl", .27, .7),))
-    else:
-        lacquer(s, 14, .17, .5, .7)
+    s = Svg(412, 138, f"{name}: {desc}", T)
+    lacquer(s, 14, .17, .5, .7)
     rosettes(s, 74, 69, 66, 12 + 2 * i, .45, 80)
     frame(s, 14, 8, i * 1.7)
     seal(s, 74, 69, 44)
@@ -355,7 +318,7 @@ def footer(mobile):
     s = Svg(w, 118, "I am the captain of my soul. W. E. Henley, Invictus", T)
     lacquer(s, 16, .5, .4, .6)
     damask(s, .3)
-    drift(s, 14, 11, ((.03, .08), (.9, .93)) if mobile else ((.03, .22), (.76, .95)))
+    embers(s, 14, 11, ((.03, .08), (.9, .93)) if mobile else ((.03, .22), (.76, .95)), T["dust"])
     frame(s, 16, 10)
     s.add(s.text(w / 2, 53, "“I am the captain of my soul.”", 25 if mobile else 29, "italic", s.c["quote"], "middle"))
     rule(s, w / 2, 73, 150)
@@ -367,12 +330,19 @@ if __name__ == "__main__":
     os.makedirs(f"{ROOT}/tools/templates", exist_ok=True)
     for T in THEMES:
         os.makedirs(f"{ROOT}/assets/{T['name']}", exist_ok=True)
-        total, slots = 0, {}
-        for m in (False, True):
-            total += hero(m) + feature(m) + footer(m)
-            slots["mobile" if m else "desktop"] = stats_template(m)
-        for slug, t in (("jewel", "The Crown Jewel"), ("collection", "The Royal Collection"), ("armoury", "The Armoury")):
-            total += heading(slug, t)
-        total += sum(app_card(i, a) for i, a in enumerate(APPS)) + sum(arm_card(i, a) for i, a in enumerate(ARMS))
-        print(T["name"], f"{total // 1024}K")
+    T, ivory = THEMES
+    slots = {}
+    for m in (False, True):
+        hero(m)
+        feature(m)
+        footer(m)
+        slots["mobile" if m else "desktop"] = stats_template(m)
+    for slug, t in (("jewel", "The Crown Jewel"), ("collection", "The Royal Collection"), ("armoury", "The Armoury")):
+        heading(slug, t)
+    for i, a in enumerate(APPS):
+        app_card(i, a)
+    for i, a in enumerate(ARMS):
+        arm_card(i, a)
     digits(slots)
+    T = ivory
+    japan.draw(T, out, ROOT, APPS, ARMS, ICONS, radar, slots)

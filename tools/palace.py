@@ -1,8 +1,8 @@
-"""Pieces only the ivory theme uses: veined marble, columns, a sunburst and falling petals."""
+"""Stone and petals for the ivory theme: white marble mended with gold (kintsugi), and falling blossom."""
 import math
 import random
 
-from kit import branch, n, plaque
+from kit import n, plaque
 
 
 def crack(rnd, x0, y0, x1, y1, rough):
@@ -73,47 +73,6 @@ def marble(s, r, seed, calm, gold):
         line = "M" + "L".join(f"{n(u)} {n(v)}" for u, v in pts)
         o += f'<path class="ve mo" pathLength="200" d="{line}" fill="none" stroke="#fff8dc" stroke-width="2" stroke-dasharray="16 384" style="animation-delay:-{i * 3.4:.1f}s"/>'
     s.add(o + "</g>")
-
-
-def sunburst(cx, cy, r0, r1, rays=32):
-    """Gold sun behind the seal: straight and flame-shaped rays by turns."""
-    o = f'<g transform="translate({n(cx)} {n(cy)})"><g class="sb">'
-    for i in range(rays):
-        a = 360 * i / rays
-        if i % 2:
-            L = r1 * .84
-            d = f"M{r0} -4.2C{r0 + 9} -7 {L - 14} 5 {L} 0C{L - 14} 8 {r0 + 9} -1 {r0} 4.2Z"
-            o += f'<path d="{d}" fill="url(#au)" stroke="#8a5f14" stroke-width=".5" transform="rotate({n(a)})"/>'
-        else:
-            o += (f'<g transform="rotate({n(a)})"><path d="M{r0} -4.6L{r1} 0L{r0} 0Z" fill="#f3cf74"/><path d="M{r0} 4.6L{r1} 0L{r0} 0Z" fill="#b17d2a"/></g>')
-    return o + "</g></g>"
-
-
-def column(s, cx, top, bottom, w):
-    """Ionic column: fluted marble shaft, gold capital and base."""
-    if 'id="co"' not in "".join(s.defs):
-        s.defs.append('<linearGradient id="co"><stop offset="0" stop-color="#a796bf"/><stop offset=".2" stop-color="#efe9f5"/><stop offset=".42" stop-color="#fff"/><stop offset=".75" stop-color="#d9cfe5"/><stop offset="1" stop-color="#8c7ba6"/></linearGradient>'
-                      '<linearGradient id="cf"><stop offset="0" stop-color="#6d5a8a" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>'
-                      '<linearGradient id="cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1645" stop-opacity=".4"/><stop offset="1" stop-color="#2b1645" stop-opacity="0"/></linearGradient>')
-    h, y0, y1 = w / 2, top + 30, bottom - 24
-    o = f'<g transform="translate({n(cx)} 0)">'
-    o += f'<path d="M{n(-h * .86)} {y0}L{n(-h)} {y1}H{n(h)}L{n(h * .86)} {y0}Z" fill="url(#co)"/>'
-    for i in range(-2, 3):
-        x = i * h * .36
-        fw = h * (.2 - abs(i) * .03)
-        o += f'<rect x="{n(x - fw / 2)}" y="{y0 + 8}" width="{n(fw)}" height="{y1 - y0 - 16}" rx="{n(fw / 2)}" fill="url(#cf)"/>'
-    o += f'<rect x="{n(-h * .87)}" y="{y0}" width="{n(h * 1.74)}" height="26" fill="url(#cs)"/>'
-    # capital
-    e = 'fill="url(#auD)" stroke="#7d5518" stroke-width=".7"'
-    o += f'<rect x="{n(-h - 9)}" y="{top}" width="{n(w + 18)}" height="7" {e}/><rect x="{n(-h - 5)}" y="{top + 7}" width="{n(w + 10)}" height="13" {e}/>'
-    for m in (1, -1):
-        o += f'<g transform="scale({m} 1)"><circle cx="{n(h + 2)}" cy="{top + 18}" r="11" {e}/>'
-        o += f'<path d="{branch(h + 1, top + 9.5, 0, 46, .1, .42, 2, 1)}" fill="#7d5518"/></g>'
-    o += f'<path d="M{n(-h * .8)} {top + 22}Q0 {top + 31} {n(h * .8)} {top + 22}V{top + 28}Q0 {top + 37} {n(-h * .8)} {top + 28}Z" {e}/>'
-    # base
-    o += (f'<rect x="{n(-h - 3)}" y="{y1}" width="{n(w + 6)}" height="7" rx="3.5" {e}/><rect x="{n(-h + 1)}" y="{y1 + 7}" width="{n(w - 2)}" height="4" fill="#7d5518"/>'
-          f'<rect x="{n(-h - 6)}" y="{y1 + 11}" width="{n(w + 12)}" height="13" rx="1.5" {e}/></g>')
-    s.add(o)
 
 
 def petals(s, count, seed, zones, colours):

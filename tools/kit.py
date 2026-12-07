@@ -1,5 +1,6 @@
 """Drawing kit for the profile art: outlined text, gold, frames, filigree, rosettes."""
 import math
+import os
 import random
 import re
 
@@ -14,7 +15,9 @@ FONTS = {
     "bold": "C:/Windows/Fonts/palab.ttf",
     "italic": "C:/Windows/Fonts/palai.ttf",
     "kanji": "C:/Windows/Fonts/NotoSerifJP-VF.ttf",
+    "brush": "衡山毛筆フォント行書.ttf",  # Kouzan brush font, installed by hand
 }
+FONT_DIRS = ("C:/Windows/Fonts", os.path.expandvars("$LOCALAPPDATA/Microsoft/Windows/Fonts"))
 
 GOLD, GOLD_LT, GOLD_DK = "#d4a546", "#ffe9a8", "#7d5518"
 
@@ -28,7 +31,7 @@ class Font:
     cache = {}
 
     def __init__(self, key):
-        f = TTFont(FONTS[key])
+        f = TTFont(next(p for p in (os.path.join(d, FONTS[key]) for d in FONT_DIRS) if os.path.exists(p)))
         if "fvar" in f:
             f = instantiateVariableFont(f, {"wght": 700})
         self.f, self.upm = f, f["head"].unitsPerEm
