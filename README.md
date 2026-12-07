@@ -29,4 +29,4 @@
 <a href="https://github.com/invictus-1/VN-Critic"><img src="assets/ivory/arm-vn-critic.svg" width="412" alt="VN Critic, Visual Novels: Rate every part of a story, weighted your way."></a>
 </p>
 
-<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/ivory/footer-mobile.svg"><img src="assets/ivory/footer.svg" width="834" alt="I am the captain of my soul. W. E. Henley, Invictus."></picture></p>
+<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/ivory/footer-mobile.svg"><img src="assets/ivory/footer.svg" width="834" alt="千日の稽古を鍛とし、万日の稽古を錬とす。宮本武蔵『五輪書』"></picture></p>

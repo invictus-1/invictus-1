@@ -2,6 +2,7 @@
 import json
 
 from build import APPS, ARMS, ROOT
+from switch import QUOTES
 
 U = "https://github.com/invictus-1"
 with open(f"{ROOT}/theme.json") as f:
@@ -43,7 +44,7 @@ md = f"""<p align="center">{pic("hero", 846, "Invictus. Fit for a king. Free for
 {arms}
 </p>
 
-<p align="center">{pic("footer", 834, "I am the captain of my soul. W. E. Henley, Invictus.")}</p>
+<p align="center">{pic("footer", 834, QUOTES[THEME])}</p>
 """
 with open(f"{ROOT}/README.md", "w", encoding="utf-8", newline="\n") as f:
     f.write(md.replace('"assets/', f'"assets/{THEME}/'))

@@ -10,6 +10,7 @@ from fontTools.pens.transformPen import TransformPen
 
 from kit import GOLD_LT, Font, Svg, gem, leaf, n, sheen, width, wrap
 from palace import marble, petals
+from switch import QUOTES
 
 NIGHT, DEEP, PURPLE, VIOLET, LILAC = "#1c0638", "#3b0d72", "#6420ad", "#9a4be0", "#dcc8f3"
 EDGE = 'stroke="#7d5518" stroke-width=".7"'
@@ -383,21 +384,30 @@ def stats_template(T, path, slots, mobile):
 
 
 def footer(T, out, mobile):
-    w, h = (420, 150) if mobile else (834, 150)
-    s = Svg(w, h, "I am the captain of my soul. W. E. Henley, Invictus", T)
+    """Musashi's words over a moonlit sea: the boat is the one he took to his duel at Ganryujima."""
+    w, h = (420, 206) if mobile else (834, 196)
+    s = Svg(w, h, QUOTES["ivory"], T)
     s.defs.append(f'<linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{NIGHT}"/><stop offset="1" stop-color="#4a1590"/></linearGradient><clipPath id="pl"><rect x="3" y="3" width="{w - 6}" height="{h - 6}"/></clipPath>')
     s.css.append("@keyframes bt{from{transform:translate(-5px,2px) rotate(-5deg)}to{transform:translate(5px,-3px) rotate(5deg)}}.bt{animation:bt 3.6s ease-in-out infinite alternate}")
     s.add(f'<rect x="3" y="3" width="{w - 6}" height="{h - 6}" fill="url(#ng)"/>')
     rnd = random.Random(4)
-    s.add("".join(f'<circle class="tw t{rnd.randrange(5)}" cx="{rnd.uniform(20, w - 20):.0f}" cy="{rnd.uniform(14, 92):.0f}" r="{rnd.uniform(.5, 1.3):.1f}" fill="#ffe9a8" opacity=".8"/>' for _ in range(16 if mobile else 34)))
-    s.add(s.text(w / 2, 50, "“I am the captain of my soul.”", 25 if mobile else 29, "italic", GOLD_LT, "middle"))
-    s.add(s.text(w / 2, 74, "我が魂の指揮官は我なり", 14.5, "kanji", "#d9a9ff", "middle", 3))
-    s.add(s.text(w / 2, 95, "W. E. HENLEY · INVICTUS", 10.5, "bold", "#e3c2ff", "middle", 3))
+    # stars stay clear of the writing, where a dot could read as part of a character
+    x0, x1 = (24, 396) if mobile else (172, 684)
+    stars = [(rnd.uniform(16, w - 16), rnd.uniform(13, 128)) for _ in range(150)]
+    stars = [(x, y) for x, y in stars if not (x0 < x < x1 and y > 19)]
+    s.add("".join(f'<circle class="tw t{i % 5}" cx="{x:.0f}" cy="{y:.0f}" r="{rnd.uniform(.5, 1.3):.1f}" fill="#ffe9a8" opacity=".8"/>' for i, (x, y) in enumerate(stars[:34])))
     if not mobile:
-        s.add('<circle cx="94" cy="46" r="21" fill="#ffe9b8"/><circle cx="94" cy="46" r="29" fill="none" stroke="#ffe9b8" stroke-opacity=".25" stroke-width="5"/>')
-    s.add(f'<g transform="translate({w - 52 if mobile else 716} 108)"><g class="bt" stroke="{PURPLE}" stroke-width=".7" stroke-linejoin="round">'
+        s.add('<circle cx="104" cy="70" r="31" fill="#ffe9b8"/><circle cx="104" cy="70" r="42" fill="none" stroke="#ffe9b8" stroke-opacity=".22" stroke-width="6"/>')
+    # two lines of brushwork, the second stepped to the right
+    size, mid, step = (36, w / 2, 12) if mobile else (46, w / 2 + 8, 34)
+    d = s.outline(mid - step, 58 if mobile else 62, "千日の稽古を鍛とし", size, "brush") + s.outline(mid + step, 104 if mobile else 114, "万日の稽古を錬とす", size, "brush")
+    s.add(f'<path d="{d}" fill="{GOLD_LT}" stroke="{GOLD_LT}" stroke-width=".9" stroke-linejoin="round"/>')
+    sheen(s, d, "fq", mid - size * 5.5, mid + size * 5.5, 14, 112, 9, 1, 110)
+    x, y = (w / 2 - 12, 134) if mobile else (w / 2 + 34, 143)
+    s.add(s.text(x, y, "宮本武蔵『五輪書』", 14.5, "kanji", "#d9a9ff", "middle", 2.5))
+    s.add(f'<g transform="translate({w - 54 if mobile else 734} {h - 46})"><g class="bt" stroke="{PURPLE}" stroke-width=".7" stroke-linejoin="round">'
           '<path d="M0 -34L17 -3H-17Z" fill="#fff"/><path d="M0 -34L17 -3H0Z" fill="#dcc8f3"/><path d="M-34 -10L-17 -3H17L34 -10L19 12H-19Z" fill="#f6efff"/><path d="M0 -3H17L34 -10L19 12H0Z" fill="#cdb0ee"/></g></g>')
-    waves(s, 106, 150, 22)
+    waves(s, h - 46, h, 22)
     lacquer_frame(s, 32, 6)
     s.save(out("footer" + ("-mobile" if mobile else "")))
 
