@@ -10,7 +10,7 @@ from fontTools.pens.transformPen import TransformPen
 
 from kit import GOLD_LT, Font, Svg, gem, leaf, n, sheen, width, wrap
 from palace import marble, petals
-from switch import QUOTES
+from switch import QUOTES, TAGLINES
 
 NIGHT, DEEP, PURPLE, VIOLET, LILAC = "#1c0638", "#3b0d72", "#6420ad", "#9a4be0", "#dcc8f3"
 EDGE = 'stroke="#7d5518" stroke-width=".7"'
@@ -161,8 +161,8 @@ def sun(cx, cy, r):
 
 
 def hero(T, out, apps, mobile):
-    w, h = (420, 574) if mobile else (846, 470)
-    s = Svg(w, h, "Invictus. Fit for a king. Free for everyone.", T, "marble")
+    w, h = (420, 592) if mobile else (846, 470)
+    s = Svg(w, h, TAGLINES["ivory"], T, "marble")
     c = s.c
     scene_defs(s)
     marble(s, 0, 8, (210, 440, 230, 130) if mobile else (240, 215, 290, 170), (("tr", .3, .34),) if mobile else (("tl", .16, .5), ("tr", .2, .62)))
@@ -171,7 +171,7 @@ def hero(T, out, apps, mobile):
         o += sun(196, 190, 104) + fuji(70, 330, 250, 92) + cloud(-30, 238, ((0, 130), (26, 130), (-10, 120)), .9, 2) + cloud(318, 130, ((20, 120), (0, 130)), .9, 6)
         o += torii(196, 318, 168) + cloud(296, 262, ((0, 170), (30, 130), (10, 140)), .9, 9) + crane(160, 136, .85)
     else:
-        o += sun(608, 200, 124) + fuji(474, 404, 420, 150) + cloud(384, 118, ((24, 118), (0, 112)), 1, 2) + cloud(300, 340, ((0, 150), (34, 170), (12, 110)), 1, 5)
+        o += sun(608, 200, 124) + fuji(474, 404, 420, 150) + cloud(384, 88, ((24, 118), (0, 112)), 1, 2) + cloud(300, 340, ((0, 150), (34, 170), (12, 110)), 1, 5)
         o += torii(612, 396, 196) + cloud(698, 318, ((0, 180), (28, 150), (-16, 170)), 1, 9) + cloud(-26, 362, ((0, 150), (20, 170)), 1, 7)
         o += crane(560, 146, .95) + crane(648, 122, .55, 2.5)
     s.add(o + "</g>")
@@ -194,19 +194,19 @@ def hero(T, out, apps, mobile):
     s.add(hanko(s, 786, 284, 27) if not mobile else "")
 
     # wordmark
-    size, tr, x, by, a = (60, 4, 210, 418, "middle") if mobile else (78, 4, 48, 214, "start")
+    size, tr, x, by, a = (60, 4, 210, 418, "middle") if mobile else (78, 4, 48, 198, "start")
     d = s.outline(x, by, "INVICTUS", size, "roman", a, tr)
     ww = width("INVICTUS", size, "roman", tr)
     x0 = x - ww / 2 if mobile else x
     s.add(f'<path d="{d}" fill="none" stroke="#fff" stroke-width="7" stroke-opacity=".75" stroke-linejoin="round"/><path d="{d}" fill="{DEEP}" stroke="#c8922c" stroke-width="1.1"/>')
     sheen(s, d, "wc", x0, x0 + ww, by - size, size * 1.1, 8, .6, 110)
-    lines = ("Fit for a king.", "Free for everyone.") if mobile else ("Fit for a king. Free for everyone.",)
     s.add(f'<path d="M{n(x0)} {by + 17}H{n(x0 + ww)}" stroke="#b5852a" stroke-width="1.2"/>')
-    y = by + 49
-    for ln in lines:
-        s.add(s.text(x if mobile else x + 2, y, ln, 25, "italic", c["text"], a))
-        y += 30
-    y += 8 if mobile else 6
+    # Uesugi Yozan: "If you do it, it can be done; if you don't, nothing can."
+    size, track, qx, inset = (33, -2, x0 - 4, 8) if mobile else (39, -4, x0, 16)
+    d = s.outline(qx, by + 52, "為せば成る", size, "brush", "start", track) + s.outline(qx + inset, by + 92, "為さねば成らぬ何事も", size, "brush", "start", track)
+    s.add(f'<path d="{d}" fill="none" stroke="#fff" stroke-width="5" stroke-opacity=".7" stroke-linejoin="round"/><path d="{d}" fill="{NIGHT}" stroke="{NIGHT}" stroke-width="1.4" stroke-linejoin="round"/>')
+    s.add(s.text(x0 + ww - 4, by + 50, "上杉鷹山", 14.5, "kanji", c["accent"], "end", 2.5))
+    y = by + (136 if mobile else 127)
     step, p = 2.6, 100 / len(apps)
     s.css.append(f"@keyframes cy{{0%{{opacity:0;transform:translateY(7px)}}{p * .16:.2f}%,{p * .84:.2f}%{{opacity:1;transform:translateY(0)}}"
                  f"{p:.2f}%,100%{{opacity:0;transform:translateY(-7px)}}}}.cy{{opacity:0;animation:cy {len(apps) * step:.1f}s infinite both}}"

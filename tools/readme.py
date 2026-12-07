@@ -2,7 +2,7 @@
 import json
 
 from build import APPS, ARMS, ROOT
-from switch import QUOTES
+from switch import QUOTES, TAGLINES
 
 U = "https://github.com/invictus-1"
 with open(f"{ROOT}/theme.json") as f:
@@ -24,7 +24,7 @@ apps = "\n".join(f'<a href="{U}/{r}"><img src="assets/app-{r.lower()}.svg" width
 arms = "\n".join(f'<a href="{U}/{r}"><img src="assets/arm-{r.lower().strip("-")}.svg" width="412" alt="{name}, {sub.title()}: {d}"></a>'
                  for r, name, sub, d, _ in ARMS)
 
-md = f"""<p align="center">{pic("hero", 846, "Invictus. Fit for a king. Free for everyone.")}</p>
+md = f"""<p align="center">{pic("hero", 846, TAGLINES[THEME])}</p>
 
 <p align="center">{pic("stats", 834, "Public works, releases, downloads and stars, counted daily.")}</p>
 

@@ -1,4 +1,4 @@
-<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/ivory/hero-mobile.svg"><img src="assets/ivory/hero.svg" width="846" alt="Invictus. Fit for a king. Free for everyone."></picture></p>
+<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/ivory/hero-mobile.svg"><img src="assets/ivory/hero.svg" width="846" alt="Invictus. 為せば成る、為さねば成らぬ、何事も。上杉鷹山"></picture></p>
 
 <p align="center"><picture><source media="(max-width: 600px)" srcset="assets/ivory/stats-mobile.svg"><img src="assets/ivory/stats.svg" width="834" alt="Public works, releases, downloads and stars, counted daily."></picture></p>
 

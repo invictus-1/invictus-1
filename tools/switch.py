@@ -13,7 +13,12 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 THEMES = ("crimson", "ivory")
 DAYS = 7
-QUOTES = {  # what the footer picture says, for screen readers
+# what the banner and footer pictures say, for screen readers
+TAGLINES = {
+    "crimson": "Invictus. Fit for a king. Free for everyone.",
+    "ivory": "Invictus. 為せば成る、為さねば成らぬ、何事も。上杉鷹山",
+}
+QUOTES = {
     "crimson": "I am the captain of my soul. W. E. Henley, Invictus.",
     "ivory": "千日の稽古を鍛とし、万日の稽古を錬とす。宮本武蔵『五輪書』",
 }
@@ -36,8 +41,9 @@ def main(want):
         md = f.read()
     with open(f"{ROOT}/README.md", "w", encoding="utf-8", newline="\n") as f:
         md = re.sub(rf"assets/({'|'.join(THEMES)})/", f"assets/{theme}/", md)
-        for q in QUOTES.values():
-            md = md.replace(q, QUOTES[theme])
+        for texts in (TAGLINES, QUOTES):
+            for old in texts.values():
+                md = md.replace(old, texts[theme])
         f.write(md)
     with open(f"{ROOT}/theme.json", "w", newline="\n") as f:
         f.write(json.dumps({"theme": theme, "since": today.isoformat()}) + "\n")
