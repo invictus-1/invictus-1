@@ -1,8 +1,8 @@
 """Writes README.md from the lists in build.py, showing the theme named in theme.json."""
 import json
 
-from build import APPS, ARMS, ROOT
-from suite import HUB
+from build import ARMS, ROOT
+from suite import APPS, HUB, ROWS
 from switch import QUOTES, TAGLINES
 
 U = "https://github.com/invictus-1"
@@ -20,8 +20,16 @@ def head(slug, alt):
     return f'<h3 align="center"><img src="assets/head-{slug}.svg" width="420" alt="{alt}"></h3>'
 
 
-apps = "\n".join(f'<a href="{U}/{r}"><img src="assets/app-{r.lower()}.svg" width="274" alt="{name.title()} ({kj}, {mean}): {d}"></a>'
-                 for r, name, kj, mean, d, _ in APPS)
+def card(r, name, kj, mean, d):
+    """No width here: cards show at their own size, and 1.22 times smaller on phones so that two fit side by side."""
+    f = f"assets/app-{r.lower()}.svg"
+    return (f'<a href="{U}/{r}"><picture><source media="(max-width: 600px)" srcset="{f} 1.22x">'
+            f'<img src="{f}" alt="{name.title()} ({kj}, {mean}): {d}"></picture></a>')
+
+
+assert sum(ROWS) == len(APPS), "ROWS in suite.py must add up to the number of apps"
+left = iter(APPS)
+apps = "<br>\n".join("\n".join(card(*next(left)) for _ in range(k)) for k in ROWS)
 arms = "\n".join(f'<a href="{U}/{r}"><img src="assets/arm-{r.lower().strip("-")}.svg" width="412" alt="{name}, {sub.title()}: {d}"></a>'
                  for r, name, sub, d, _ in ARMS)
 

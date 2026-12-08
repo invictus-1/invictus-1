@@ -238,56 +238,52 @@ def heading(T, out, slug, title, kj):
     s.save(out(f"head-{slug}"))
 
 
-def enso(s, cx, cy, r, i):
+def enso(s, cx, cy, r, i, weight=7.5):
     """Gold brush circle that paints itself."""
     rnd, a0 = random.Random(i), math.radians(-70 + i * 37 % 60)
     up, dn, N, span = [], [], 90, math.radians(330)
     for j in range(N + 1):
         t = j / N
-        a, v = a0 + span * t, 7.5 * (.35 + .65 * math.sin(math.pi * min(1, t * 1.15 + .12)) ** .6) * (1 - .75 * t ** 5) / 2
+        a, v = a0 + span * t, weight * (.35 + .65 * math.sin(math.pi * min(1, t * 1.15 + .12)) ** .6) * (1 - .75 * t ** 5) / 2
         rr = r + 1.6 * math.sin(a * 2 + i)
         up.append((cx + (rr + v) * math.cos(a), cy + (rr + v) * math.sin(a)))
         dn.append((cx + (rr - v + rnd.uniform(-.5, .5)) * math.cos(a), cy + (rr - v + rnd.uniform(-.5, .5)) * math.sin(a)))
-    d = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in up + dn[::-1]) + "Z"
-    x0, y0 = cx + r * math.cos(a0), cy + r * math.sin(a0)
-    xm, ym = cx - r * math.cos(a0), cy - r * math.sin(a0)
-    s.defs.append(f'<mask id="em"><path class="en" pathLength="100" d="M{n(x0)} {n(y0)}A{r} {r} 0 0 1 {n(xm)} {n(ym)}A{r} {r} 0 0 1 {n(x0)} {n(y0)}" fill="none" stroke="#fff" stroke-width="22" stroke-dasharray="101 200"/></mask>')
-    s.css.append(f"@keyframes en{{from{{stroke-dashoffset:101}}}}.en{{animation:en 2.6s cubic-bezier(.5,0,.2,1) {i * .18:.2f}s backwards}}")
-    s.add(f'<g mask="url(#em)"><path d="{d}" fill="url(#auD)"/></g>')
+    s.defs.append(f'<linearGradient id="eg" href="#auD" gradientUnits="userSpaceOnUse" x1="{cx - r}" y1="{cy - r}" x2="{cx + r}" y2="{cy + r}"/>')
+    s.css.append("@keyframes en{from{opacity:0}}.en{animation:en .3s linear backwards}")
+    o = ""
+    for j in range(0, N, 5):  # short strokes, each overlapping the next
+        ring = up[j:j + 7] + dn[j:j + 7][::-1]
+        o += f'<path class="en" style="animation-delay:{i * .12 + .3 + j * .025:.2f}s" d="M{"L".join(f"{x:.1f} {y:.1f}" for x, y in ring)}Z"/>'
+    s.add(f'<g fill="url(#eg)">{o}</g>')
 
 
 def app_card(T, out, i, app):
     """Hanging scroll."""
-    repo, name, kj, mean, desc, tech = app
-    s = Svg(274, 408, f"{name.title()}: {desc}", T, "marble")
-    c, cx = s.c, 137
-    shippo(s)
+    repo, name, kj, mean, desc = app
+    s = Svg(164, 240, f"{name.title()}: {desc}", T, "marble")
+    c, cx = s.c, 82
+    shippo(s, 7)
     s.defs.append('<linearGradient id="pp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#f1eaf6"/></linearGradient>'
-                  f'<linearGradient id="rd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b3aa8"/><stop offset=".35" stop-color="{DEEP}"/><stop offset="1" stop-color="{NIGHT}"/></linearGradient>'
-                  '<clipPath id="pl"><rect x="30" y="66" width="214" height="290"/></clipPath>')
-    s.css.append("@keyframes hg{from{transform:rotate(-.45deg)}to{transform:rotate(.45deg)}}.hg{animation:hg 4.6s ease-in-out infinite alternate}")
-    s.add(f'<g transform="translate({cx} 6)"><g class="hg" style="animation-delay:-{i * 1.37 % 9:.2f}s"><g transform="scale(.972) translate({-cx} -6)">')
-    s.add(f'<path d="M{cx} 7L72 31M{cx} 7L202 31" stroke="#c9973a" stroke-width="1.8" fill="none"/><circle cx="{cx}" cy="6" r="3.6" fill="url(#auD)" {EDGE}/>')
-    s.add('<rect x="18" y="32" width="238" height="352" fill="url(#sp)"/><rect x="18.6" y="32" width="236.8" height="352" fill="none" stroke="#c9973a" stroke-width="1.2"/>')
-    for x in (92, 170):  # ribbons
-        s.add(f'<path d="M{x} 34H{x + 12}V64H{x}Z" fill="#f1eaf6"/><path d="M{x + 3} 34V64M{x + 9} 34V64" stroke="#c9973a" stroke-width=".8"/>')
-    s.add('<rect x="27" y="63" width="220" height="296" fill="url(#auD)"/><rect x="30" y="66" width="214" height="290" fill="url(#pp)"/>')
-    enso(s, cx, 144, 66, i)
+                  f'<linearGradient id="rd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b3aa8"/><stop offset=".35" stop-color="{DEEP}"/><stop offset="1" stop-color="{NIGHT}"/></linearGradient>')
+    s.css.append("@keyframes hg{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}.hg{animation:hg 4.6s ease-in-out infinite alternate}")
+    s.add(f'<g transform="translate({cx} 4)"><g class="hg" style="animation-delay:-{i * 1.37 % 9:.2f}s"><g transform="scale(.975) translate({-cx} -4)">')
+    s.add(f'<path d="M{cx} 5L42 19M{cx} 5L122 19" stroke="#c9973a" stroke-width="1.4" fill="none"/><circle cx="{cx}" cy="4" r="2.6" fill="url(#auD)" {EDGE}/>')
+    s.add('<rect x="8" y="20" width="148" height="208" fill="url(#sp)" stroke="#c9973a"/>')
+    for x in (52, 104):  # ribbons
+        s.add(f'<path d="M{x} 21H{x + 8}V37H{x}Z" fill="#f1eaf6"/><path d="M{x + 2} 21V37M{x + 6} 21V37" stroke="#c9973a" stroke-width=".6"/>')
+    s.add('<rect x="12" y="36" width="140" height="180" fill="url(#auD)"/><rect x="13.6" y="37.6" width="136.8" height="176.8" fill="url(#pp)"/>')
+    enso(s, cx, 83, 39, i, 5.2)
     two = len(kj) == 2
-    d = brush(kj, cx, 84 if two else 97, 57 if two else 94, 6)
-    s.add(f'<path d="{d}" fill="{NIGHT}" stroke="{NIGHT}" stroke-width="1.5" stroke-linejoin="round"/>')
-    s.add(hanko(s, 224, 92, 19))
-    s.add(f'<path d="{s.outline(cx, 245, name, 24, "bold", track=3)}" fill="url(#ti)"/>')
-    s.add(s.text(cx, 264, mean, 15.5, "italic", c["accent"], "middle"))
-    lines = wrap(desc, 15, 203)
-    y = 290 if len(lines) == 3 else 297
-    for ln in lines:
-        s.add(s.text(cx, y, ln, 15, "roman", c["text"], "middle"))
-        y += 18
-    s.add(s.text(cx, 347, tech, 10, "bold", c["gold"], "middle", 2))
-    s.add(f'<rect x="12" y="28" width="250" height="7" rx="2" fill="url(#rd)"/><rect x="10" y="377" width="254" height="14" rx="3" fill="url(#rd)"/>')
-    for x, y, a, b in ((8, 27, 8, 9), (258, 27, 8, 9), (3, 375, 12, 18), (259, 375, 12, 18)):
-        s.add(f'<rect x="{x}" y="{y}" width="{a}" height="{b}" rx="3" fill="url(#auD)" {EDGE}/>')
+    d = brush(kj, cx, 48 if two else 56, 33.5 if two else 54, 3)
+    s.add(f'<path d="{d}" fill="{NIGHT}" stroke="{NIGHT}" stroke-width="1" stroke-linejoin="round"/>')
+    s.add(hanko(s, 139, 50, 14))
+    s.add(f'<path d="{s.outline(cx, 146, name, 17, "bold", track=2)}" fill="url(#ti)"/>')
+    s.add(s.text(cx, 162, mean, 13.5, "italic", c["accent"], "middle"))
+    for j, ln in enumerate(wrap(desc, 13, 126)):
+        s.add(s.text(cx, 184 + j * 16, ln, 13, "roman", c["text"], "middle"))
+    s.add('<rect x="5" y="17" width="154" height="5" rx="2" fill="url(#rd)"/><rect x="4" y="223" width="156" height="10" rx="3" fill="url(#rd)"/>')
+    for x, y, a, b in ((2, 16, 6, 7), (156, 16, 6, 7), (0, 221.5, 8, 13), (156, 221.5, 8, 13)):
+        s.add(f'<rect x="{x}" y="{y}" width="{a}" height="{b}" rx="2" fill="url(#auD)" {EDGE}/>')
     s.add("</g></g></g>")
     s.save(out(f"app-{repo.lower()}"))
 

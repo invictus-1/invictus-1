@@ -7,22 +7,10 @@ import os
 import japan
 from kit import (GOLD, GOLD_LT, Font, Svg, SVGPathPen, corners, crown, embers, frame, gem, laurel, n, plaque, rosette,
                  sheen, width, wrap)
-from suite import HUB, crest, words
+from suite import APPS, HUB, crest, words
 from themes import THEMES
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-APPS = [  # repo, name, kanji, meaning, description, built with
-    ("Hizou", "HIZOU", "秘蔵", "a hidden treasure", "A fast, private library for your videos and images.", "RUST"),
-    ("Tasogare", "TASOGARE", "黄昏", "twilight", "A local-first desk for writing with language models.", "TYPESCRIPT"),
-    ("Doga", "DŌGA", "動画", "moving pictures", "A video player that shows the file exactly as it was made.", "RUST · LUA"),
-    ("Kanade", "KANADE", "奏", "to play music", "Learn piano with falling notes, key by key.", "TYPESCRIPT"),
-    ("Katsudo", "KATSUDŌ", "活動", "activity", "See where your days go. Nobody else ever will.", "RUST"),
-    ("Ongaku", "ONGAKU", "音楽", "music", "Gapless, bit-perfect music and audiobooks.", "RUST"),
-    ("gazou", "GAZOU", "画像", "image", "Double-click a photo and it is simply there.", "RUST · TYPESCRIPT"),
-    ("Shorui", "SHORUI", "書類", "documents", "A PDF reader and editor that opens in an instant.", "RUST"),
-    ("Shoko", "SHOKO", "書庫", "the archive", "A fast, modern archiver for zip, 7z and tar.zst.", "RUST"),
-]
 
 ARMS = [  # repo, name, sub, description, icon
     ("Performance-Fish-1.6", "Performance Fish", "RIMWORLD 1.6", "The performance mod, brought to 1.6. Runs in a 280-mod pack.", "fish"),
@@ -158,26 +146,25 @@ def heading(slug, title):
 
 
 def app_card(i, app):
-    repo, name, kj, mean, desc, tech = app
-    s = Svg(274, 372, f"{name.title()}: {desc}", T)
-    cx, cy = 137, 114
-    lacquer(s, 18, .5, cy / 372, .6)
-    rosettes(s, cx, cy, 104, 10 + i * 2, .5, 90)
-    frame(s, 18, 9, i)
-    corners(s, 40, 13, .9)
-    seal(s, cx, cy, 62)
+    repo, name, kj, mean, desc = app
+    s = Svg(164, 240, f"{name.title()}: {desc}", T)
+    cx, cy = 82, 66
+    lacquer(s, 12, .5, cy / s.h, .62)
+    rosettes(s, cx, cy, 60, 10 + i, .5, 90)
+    frame(s, 12, 9, i * .7)
+    corners(s, 25, 10, .9)
+    seal(s, cx, cy, 41)
     if len(kj) == 2:
-        k = s.outline(cx, cy - 4, kj[0], 45, "kanji") + s.outline(cx, cy + 41, kj[1], 45, "kanji")
+        k = s.outline(cx, cy - 3, kj[0], 30, "kanji") + s.outline(cx, cy + 27, kj[1], 30, "kanji")
     else:
-        k = s.outline(cx, cy + 25, kj, 70, "kanji")
+        k = s.outline(cx, cy + 17, kj, 47, "kanji")
     engraved(s, k)
-    sheen(s, k, "kc", cx - 40, cx + 40, cy - 60, 120, 9, round(i * .55, 2), 50)
-    s.add(f'<path d="{s.outline(cx, 222, name, 25, "bold", track=3)}" fill="{s.c["title"]}"/>')
-    s.add(s.text(cx, 243, mean, 15.5, "italic", s.c["accent"], "middle"))
-    rule(s, cx, 261, 78, 12)
-    for j, line in enumerate(wrap(desc, 15.5, 206)):
-        s.add(s.text(cx, 288 + j * 20, line, 15.5, "roman", s.c["text"], "middle"))
-    s.add(s.text(cx, 347, tech, 10.5, "bold", s.c["gold"], "middle", 2))
+    sheen(s, k, "kc", cx - 28, cx + 28, cy - 40, 80, 9, round(i * .4, 2), 36)
+    s.add(f'<path d="{s.outline(cx, 132, name, 17, "bold", track=2)}" fill="{s.c["title"]}"/>')
+    s.add(s.text(cx, 148, mean, 13.5, "italic", s.c["accent"], "middle"))
+    rule(s, cx, 162, 50, 11)
+    for j, line in enumerate(wrap(desc, 13, 130)):
+        s.add(s.text(cx, 184 + j * 16, line, 13, "roman", s.c["text"], "middle"))
     return s.save(out(f"app-{repo.lower()}"))
 
 

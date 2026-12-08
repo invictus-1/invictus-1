@@ -11,15 +11,19 @@
 <p align="center"><a href="https://github.com/invictus-1/Seikatsu"><picture><source media="(max-width: 600px)" srcset="assets/ivory/seikatsu-mobile.svg"><img src="assets/ivory/seikatsu.svg" width="834" alt="Seikatsu (生活, daily life): One home for the whole suite. Install, update and open every app from one window."></picture></a></p>
 
 <p align="center">
-<a href="https://github.com/invictus-1/Hizou"><img src="assets/ivory/app-hizou.svg" width="274" alt="Hizou (秘蔵, a hidden treasure): A fast, private library for your videos and images."></a>
-<a href="https://github.com/invictus-1/Tasogare"><img src="assets/ivory/app-tasogare.svg" width="274" alt="Tasogare (黄昏, twilight): A local-first desk for writing with language models."></a>
-<a href="https://github.com/invictus-1/Doga"><img src="assets/ivory/app-doga.svg" width="274" alt="Dōga (動画, moving pictures): A video player that shows the file exactly as it was made."></a>
-<a href="https://github.com/invictus-1/Kanade"><img src="assets/ivory/app-kanade.svg" width="274" alt="Kanade (奏, to play music): Learn piano with falling notes, key by key."></a>
-<a href="https://github.com/invictus-1/Katsudo"><img src="assets/ivory/app-katsudo.svg" width="274" alt="Katsudō (活動, activity): See where your days go. Nobody else ever will."></a>
-<a href="https://github.com/invictus-1/Ongaku"><img src="assets/ivory/app-ongaku.svg" width="274" alt="Ongaku (音楽, music): Gapless, bit-perfect music and audiobooks."></a>
-<a href="https://github.com/invictus-1/gazou"><img src="assets/ivory/app-gazou.svg" width="274" alt="Gazou (画像, image): Double-click a photo and it is simply there."></a>
-<a href="https://github.com/invictus-1/Shorui"><img src="assets/ivory/app-shorui.svg" width="274" alt="Shorui (書類, documents): A PDF reader and editor that opens in an instant."></a>
-<a href="https://github.com/invictus-1/Shoko"><img src="assets/ivory/app-shoko.svg" width="274" alt="Shoko (書庫, the archive): A fast, modern archiver for zip, 7z and tar.zst."></a>
+<a href="https://github.com/invictus-1/Hizou"><picture><source media="(max-width: 600px)" srcset="assets/ivory/app-hizou.svg 1.22x"><img src="assets/ivory/app-hizou.svg" alt="Hizou (秘蔵, a hidden treasure): A private library for images and video."></picture></a>
+<a href="https://github.com/invictus-1/Tasogare"><picture><source media="(max-width: 600px)" srcset="assets/ivory/app-tasogare.svg 1.22x"><img src="assets/ivory/app-tasogare.svg" alt="Tasogare (黄昏, twilight): Write alongside language models."></picture></a>
+<a href="https://github.com/invictus-1/Doga"><picture><source media="(max-width: 600px)" srcset="assets/ivory/app-doga.svg 1.22x"><img src="assets/ivory/app-doga.svg" alt="Dōga (動画, moving pictures): Plays the file exactly as it was made."></picture></a>
+<a href="https://github.com/invictus-1/Ongaku"><picture><source media="(max-width: 600px)" srcset="assets/ivory/app-ongaku.svg 1.22x"><img src="assets/ivory/app-ongaku.svg" alt="Ongaku (音楽, music): Gapless music and audiobooks."></picture></a><br>
+<a href="https://github.com/invictus-1/Kanade"><picture><source media="(max-width: 600px)" srcset="assets/ivory/app-kanade.svg 1.22x"><img src="assets/ivory/app-kanade.svg" alt="Kanade (奏, to play music): Learn piano with falling notes."></picture></a>
+<a href="https://github.com/invictus-1/gazou"><picture><source media="(max-width: 600px)" srcset="assets/ivory/app-gazou.svg 1.22x"><img src="assets/ivory/app-gazou.svg" alt="Gazou (画像, image): Open a photo and it is simply there."></picture></a>
+<a href="https://github.com/invictus-1/Shorui"><picture><source media="(max-width: 600px)" srcset="assets/ivory/app-shorui.svg 1.22x"><img src="assets/ivory/app-shorui.svg" alt="Shorui (書類, documents): Read and edit PDFs without the wait."></picture></a>
+<a href="https://github.com/invictus-1/Shoko"><picture><source media="(max-width: 600px)" srcset="assets/ivory/app-shoko.svg 1.22x"><img src="assets/ivory/app-shoko.svg" alt="Shoko (書庫, the archive): A fast archiver for zip, 7z and more."></picture></a>
+<a href="https://github.com/invictus-1/Katsudo"><picture><source media="(max-width: 600px)" srcset="assets/ivory/app-katsudo.svg 1.22x"><img src="assets/ivory/app-katsudo.svg" alt="Katsudō (活動, activity): See where your days really go."></picture></a><br>
+<a href="https://github.com/invictus-1/Saihai"><picture><source media="(max-width: 600px)" srcset="assets/ivory/app-saihai.svg 1.22x"><img src="assets/ivory/app-saihai.svg" alt="Saihai (采配, taking command): See what is slowing your PC down."></picture></a>
+<a href="https://github.com/invictus-1/Zakki"><picture><source media="(max-width: 600px)" srcset="assets/ivory/app-zakki.svg 1.22x"><img src="assets/ivory/app-zakki.svg" alt="Zakki (雑記, jottings): Notes and code that save themselves."></picture></a>
+<a href="https://github.com/invictus-1/Kura"><picture><source media="(max-width: 600px)" srcset="assets/ivory/app-kura.svg 1.22x"><img src="assets/ivory/app-kura.svg" alt="Kura (蔵, the storehouse): One shelf for all your PC games."></picture></a>
+<a href="https://github.com/invictus-1/Tenki"><picture><source media="(max-width: 600px)" srcset="assets/ivory/app-tenki.svg 1.22x"><img src="assets/ivory/app-tenki.svg" alt="Tenki (天気, weather): A window that follows your real sky."></picture></a>
 </p>
 
 <h3 align="center"><img src="assets/ivory/head-armoury.svg" width="420" alt="The Armoury"></h3>

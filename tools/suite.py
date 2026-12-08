@@ -1,13 +1,28 @@
-"""Seikatsu, the app that installs all the others: its crest and its words, shared by both themes."""
+"""The app list, and Seikatsu, which installs them all: its crest and its words, shared by both themes."""
 import math
 
 from kit import n, sheen, width, wrap
 
+APPS = [  # repo, name, kanji, meaning, description (two short lines on a card)
+    ("Hizou", "HIZOU", "秘蔵", "a hidden treasure", "A private library for images and video."),
+    ("Tasogare", "TASOGARE", "黄昏", "twilight", "Write alongside language models."),
+    ("Doga", "DŌGA", "動画", "moving pictures", "Plays the file exactly as it was made."),
+    ("Ongaku", "ONGAKU", "音楽", "music", "Gapless music and audiobooks."),
+    ("Kanade", "KANADE", "奏", "to play music", "Learn piano with falling notes."),
+    ("gazou", "GAZOU", "画像", "image", "Open a photo and it is simply there."),
+    ("Shorui", "SHORUI", "書類", "documents", "Read and edit PDFs without the wait."),
+    ("Shoko", "SHOKO", "書庫", "the archive", "A fast archiver for zip, 7z and more."),
+    ("Katsudo", "KATSUDŌ", "活動", "activity", "See where your days really go."),
+    ("Saihai", "SAIHAI", "采配", "taking command", "See what is slowing your PC down."),
+    ("Zakki", "ZAKKI", "雑記", "jottings", "Notes and code that save themselves."),
+    ("Kura", "KURA", "蔵", "the storehouse", "One shelf for all your PC games."),
+    ("Tenki", "TENKI", "天気", "weather", "A window that follows your real sky."),
+]
+ROWS = (4, 5, 4)  # cards in each row on a wide screen
 HUB = ("Seikatsu", "SEIKATSU", "生活", "daily life",
        "One home for the whole suite. Install, update and open every app from one window.", "RUST · JAVASCRIPT")
 MOTTO = "Every app is a petal. Install it, and it blooms."
-# one petal for each app in the suite
-PETALS = ("秘蔵", "黄昏", "動画", "音楽", "奏", "画像", "書類", "書庫", "活動", "采配", "雑記", "蔵", "天気")
+PETALS = [a[2] for a in APPS]
 
 
 def crest(s, cx, cy, R, base, lit):
