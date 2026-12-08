@@ -1,4 +1,4 @@
-name: Daily stats and theme
+name: Daily stats
 on:
   schedule:
     - cron: "17 5 * * *"
@@ -13,13 +13,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - run: python3 tools/switch.py auto
       - run: python3 tools/stats.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Save
         run: |
-          git add assets README.md theme.json
+          git add assets
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
