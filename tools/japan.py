@@ -10,6 +10,7 @@ from fontTools.pens.transformPen import TransformPen
 
 from kit import GOLD_LT, Font, Svg, gem, leaf, n, sheen, width, wrap
 from palace import marble, petals
+from suite import HUB, crest, words
 from switch import QUOTES, TAGLINES
 
 NIGHT, DEEP, PURPLE, VIOLET, LILAC = "#1c0638", "#3b0d72", "#6420ad", "#9a4be0", "#dcc8f3"
@@ -341,6 +342,34 @@ def feature(T, out, radar, mobile):
     s.save(out("fa-remastered" + ("-mobile" if mobile else "")))
 
 
+def hub(T, out, mobile):
+    """Seikatsu's crest in a round window."""
+    w, h = (420, 634) if mobile else (834, 330)
+    s = Svg(w, h, f"Seikatsu: {HUB[4]}", T, "marble")
+    scene_defs(s)
+    rx, ry, R = (210, 178, 124) if mobile else (192, 165, 120)
+    marble(s, 0, 23, (210, 470, 220, 150) if mobile else (590, 165, 270, 170), (("tl", .36, .3), ("tr", .3, .4)) if mobile else (("tl", .3, .4), ("tr", .16, .3)))
+    mist = (cloud(-40, 62, ((0, 130), (24, 120)), .9, 3) + cloud(318, 268, ((10, 140), (-14, 150)), .9, 8) if mobile else
+            cloud(-30, 52, ((0, 120), (22, 130)), 1, 3) + cloud(262, 274, ((14, 110), (-10, 112)), .9, 8))
+    s.add(f'<g clip-path="url(#pl)">{mist}</g>')
+    # the window: a paper-screen lattice against the night
+    q = R + 17
+    s.defs.append(f'<radialGradient id="nw"><stop offset=".4" stop-color="#7a2fd0"/><stop offset="1" stop-color="{NIGHT}"/></radialGradient><clipPath id="rw"><circle r="{q}"/></clipPath>')
+    grid = "".join(f"M{v} {-q}V{q}M{-q} {v}H{q}" for v in range(-126, 127, 28))
+    s.add(f'<g transform="translate({rx} {ry})"><circle r="{q + 7}" fill="url(#auD)"/><circle r="{q + 5}" fill="{NIGHT}"/><circle r="{q}" fill="url(#nw)" stroke="url(#auD)" stroke-width="1.6"/>'
+          f'<path d="{grid}" clip-path="url(#rw)" stroke="#e2b551" stroke-opacity=".4"/></g>')
+    crest(s, rx, ry, R, (DEEP, "#ecd9ff"), ("url(#au)", NIGHT))
+    s.add(f'<circle cx="{rx}" cy="{ry}" r="53" fill="#fffdf8" stroke="url(#auD)" stroke-width="2.4"/>')
+    enso(s, rx, ry, 45, 2)
+    s.add(f'<path d="{brush(HUB[2], rx, ry - 32, 31, 2)}" fill="{NIGHT}" stroke="{NIGHT}" stroke-width="1.3" stroke-linejoin="round"/>')
+    if not mobile:
+        wisteria(s, ((676, 4, 48), (712, 4, 66), (750, 4, 84), (792, 4, 122)), 5)
+    petals(s, 12, 9, ((.04, .09), (.9, .94)) if mobile else ((.9, .95),), ("#9a4be0", "#b983ee", "#d9a63a"))
+    words(s, *((210, 368) if mobile else (396, 101)), mobile)
+    lacquer_frame(s, 40)
+    s.save(out("seikatsu" + ("-mobile" if mobile else "")))
+
+
 def arm_card(T, out, i, arm, icons):
     """Lacquer-framed panel with a family crest."""
     repo, name, sub, desc, icon = arm
@@ -414,7 +443,8 @@ def footer(T, out, mobile):
 
 def draw(T, out, root, apps, arms, icons, radar, slots):
     for m in (False, True):
-        hero(T, out, apps, m)
+        hero(T, out, [HUB, *apps], m)
+        hub(T, out, m)
         feature(T, out, radar, m)
         footer(T, out, m)
         stats_template(T, f"{root}/tools/templates/ivory-stats{'-mobile' if m else ''}.svg", slots["mobile" if m else "desktop"], m)

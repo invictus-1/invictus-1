@@ -8,6 +8,8 @@
 
 <h3 align="center"><img src="assets/ivory/head-collection.svg" width="420" alt="The Royal Collection"></h3>
 
+<p align="center"><a href="https://github.com/invictus-1/Seikatsu"><picture><source media="(max-width: 600px)" srcset="assets/ivory/seikatsu-mobile.svg"><img src="assets/ivory/seikatsu.svg" width="834" alt="Seikatsu (生活, daily life): One home for the whole suite. Install, update and open every app from one window."></picture></a></p>
+
 <p align="center">
 <a href="https://github.com/invictus-1/Hizou"><img src="assets/ivory/app-hizou.svg" width="274" alt="Hizou (秘蔵, a hidden treasure): A fast, private library for your videos and images."></a>
 <a href="https://github.com/invictus-1/Tasogare"><img src="assets/ivory/app-tasogare.svg" width="274" alt="Tasogare (黄昏, twilight): A local-first desk for writing with language models."></a>

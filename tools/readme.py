@@ -2,6 +2,7 @@
 import json
 
 from build import APPS, ARMS, ROOT
+from suite import HUB
 from switch import QUOTES, TAGLINES
 
 U = "https://github.com/invictus-1"
@@ -33,6 +34,8 @@ md = f"""<p align="center">{pic("hero", 846, TAGLINES[THEME])}</p>
 <p align="center"><a href="{U}/FA-Remaster">{pic("fa-remastered", 834, "FA Remastered: a new 64-bit, multithreaded engine for Supreme Commander: Forged Alliance, written from scratch. Sixteen test replays, identical to the last beat.")}</a></p>
 
 {head("collection", "The Royal Collection")}
+
+<p align="center"><a href="{U}/{HUB[0]}">{pic("seikatsu", 834, f"Seikatsu ({HUB[2]}, {HUB[3]}): {HUB[4]}")}</a></p>
 
 <p align="center">
 {apps}

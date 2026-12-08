@@ -7,6 +7,7 @@ import os
 import japan
 from kit import (GOLD, GOLD_LT, Font, Svg, SVGPathPen, corners, crown, embers, frame, gem, laurel, n, plaque, rosette,
                  sheen, width, wrap)
+from suite import HUB, crest, words
 from themes import THEMES
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -128,11 +129,12 @@ def hero(mobile):
         ty = by + 99
 
     # app names, one after another
-    step, p = 2.6, 100 / len(APPS)
+    names = [HUB, *APPS]
+    step, p = 2.6, 100 / len(names)
     s.css.append(f"@keyframes cy{{0%{{opacity:0;transform:translateY(7px)}}{p * .16:.2f}%,{p * .84:.2f}%{{opacity:1;transform:translateY(0)}}"
-                 f"{p:.2f}%,100%{{opacity:0;transform:translateY(-7px)}}}}.cy{{opacity:0;animation:cy {len(APPS) * step:.1f}s infinite both}}"
+                 f"{p:.2f}%,100%{{opacity:0;transform:translateY(-7px)}}}}.cy{{opacity:0;animation:cy {len(names) * step:.1f}s infinite both}}"
                  "@media (prefers-reduced-motion:reduce){.c0{opacity:1}}")
-    for i, (_, name, kj, mean, *_rest) in enumerate(APPS):
+    for i, (_, name, kj, mean, *_rest) in enumerate(names):
         wa, wb, wc = width(kj, 18, "kanji"), width(name, 14, "bold", 3), width(mean, 17, "italic")
         x = cx - (wa + wb + wc + 24) / 2
         s.add(f'<g class="cy c{i}" style="animation-delay:{i * step:.1f}s">' + s.text(x, ty + 1, kj, 18, "kanji", c["kanji"])
@@ -250,6 +252,25 @@ def feature(mobile):
     return s.save(out("fa-remastered" + ("-mobile" if mobile else "")))
 
 
+def hub(mobile):
+    """Seikatsu, which installs all the others."""
+    w, h = (420, 622) if mobile else (834, 324)
+    s = Svg(w, h, f"Seikatsu: {HUB[4]}", T)
+    rx, ry, R = (210, 176, 132) if mobile else (190, 162, 130)
+    lacquer(s, 20, rx / w, ry / h, .6)
+    rosettes(s, rx, ry, 184, 26, .34, 120)
+    embers(s, 14, 5, ((.03, .08), (.9, .93)) if mobile else ((.04, .42),), T["dust"])
+    frame(s, 20, 10, 4)
+    corners(s, 54, 15, .95)
+    crest(s, rx, ry, R, ("url(#seal)", GOLD_LT), ("url(#au)", T["carve"]))
+    seal(s, rx, ry, 58)
+    d = s.outline(rx, ry - 4, HUB[2][0], 42, "kanji") + s.outline(rx, ry + 38, HUB[2][1], 42, "kanji")
+    engraved(s, d)
+    sheen(s, d, "kc", rx - 40, rx + 40, ry - 56, 112, 9, 2, 50)
+    words(s, *((210, 356) if mobile else (390, 98)), mobile)
+    return s.save(out("seikatsu" + ("-mobile" if mobile else "")))
+
+
 ICONS = {  # @ is the engraving colour
     "fish": '<path d="M-22 1C-12-14 8-14 17 0C8 14-12 14-22 1Z" fill="url(#au)"/><path d="M14 0L27-11Q22 0 27 11Z" fill="url(#auD)"/>'
             '<path d="M-8-9Q-2 0-8 10M-1-10Q5 0-1 10M6-8Q11 0 6 8" fill="none" stroke="@" stroke-width="1.5"/><circle cx="-14" cy="-2" r="2" fill="@"/>',
@@ -335,6 +356,7 @@ if __name__ == "__main__":
     for m in (False, True):
         hero(m)
         feature(m)
+        hub(m)
         footer(m)
         slots["mobile" if m else "desktop"] = stats_template(m)
     for slug, t in (("jewel", "The Crown Jewel"), ("collection", "The Royal Collection"), ("armoury", "The Armoury")):
