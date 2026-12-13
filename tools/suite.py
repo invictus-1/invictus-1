@@ -23,7 +23,7 @@ ROWS = (4, 5, 5)  # cards in each row on a wide screen
 HUB = ("Seikatsu", "SEIKATSU", "生活", "daily life",
        "One home for the whole suite. Install, update and open every app from one window.", "RUST · JAVASCRIPT")
 MOTTO = "Every app is a petal. Install it, and it blooms."
-SOON = ("Shimatsu",)  # public, but Seikatsu can't install it yet
+SOON = ()  # public, but Seikatsu can't install it yet
 PETALS = [a[2] for a in APPS if a[0] not in SOON]
 
 
