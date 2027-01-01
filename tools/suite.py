@@ -22,7 +22,7 @@ APPS = [  # repo, name, kanji, meaning, description (two short lines on a card)
     ("Akari", "AKARI", "灯り", "a light in the night", "All the lights of your PC in one place."),
     ("Sekisho", "SEKISHO", "関所", "the gate on the road", "Locks your camera and microphone."),
 ]
-ROWS = (4, 4, 4, 5)  # cards in each row on a wide screen
+ROWS = (3, 4, 3, 4, 3)  # cards in each row on a wide screen; five do not fit (GitHub gives the page 830 pixels)
 HUB = ("Seikatsu", "SEIKATSU", "生活", "daily life",
        "One home for the whole suite. Install, update and open every app from one window.", "RUST · JAVASCRIPT")
 MOTTO = "Every app is a petal. Install it, and it blooms."
