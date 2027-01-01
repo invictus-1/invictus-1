@@ -21,13 +21,28 @@ APPS = [  # repo, name, kanji, meaning, description (two short lines on a card)
     ("Honryuu", "HONRYUU", "奔流", "a rushing stream", "Torrents that only flow through a VPN."),
     ("Akari", "AKARI", "灯り", "a light in the night", "All the lights of your PC in one place."),
     ("Sekisho", "SEKISHO", "関所", "the gate on the road", "Locks your camera and microphone."),
+    ("Hikyaku", "HIKYAKU", "飛脚", "flying feet", "Copies files and proves every copy."),
+    ("Shukuba/tree/main/kaido", "KAIDŌ", "街道", "the highway", "Folders open at once, in place of Explorer."),  # these two share a page
+    ("Shukuba/tree/main/noren", "NOREN", "暖簾", "the cloth over the door", "Your own Start menu and taskbar."),
 ]
-ROWS = (3, 4, 3, 4, 3)  # cards in each row on a wide screen; five do not fit (GitHub gives the page 830 pixels)
+SECTIONS = (  # slug, title, two kanji for its board, its cards. Four in a row: five do not fit (GitHub gives the page 830 pixels)
+    ("collection", "The Royal Collection", "名品", "Hizou Tasogare Doga Ongaku Kanade gazou Shorui Katsudo Zakki Kura Tenki Honryuu".split()),
+    ("utilities", "Utilities", "道具", "Saihai Shimatsu Akari Sekisho".split()),
+    ("desktop", "Desktop and Files", "卓上", "kaido noren Shoko Hikyaku".split()),
+)
+
+
+def slug(repo):
+    """The short name of an app: its repository, or its folder in a shared one."""
+    return repo.split("/")[-1]
+
+
+assert sorted(x for s in SECTIONS for x in s[3]) == sorted(slug(a[0]) for a in APPS), "every app belongs in exactly one section"
 HUB = ("Seikatsu", "SEIKATSU", "生活", "daily life",
        "One home for the whole suite. Install, update and open every app from one window.", "RUST · JAVASCRIPT")
 MOTTO = "Every app is a petal. Install it, and it blooms."
-SOON = ()  # public, but Seikatsu can't install it yet
-PETALS = [a[2] for a in APPS if a[0] not in SOON]
+NO_PETAL = ("Hikyaku", "kaido", "noren")  # the extras and the desktop programs have no petal in Seikatsu either
+PETALS = [a[2] for a in APPS if slug(a[0]) not in NO_PETAL]
 
 
 def crest(s, cx, cy, R, base, lit):

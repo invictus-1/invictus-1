@@ -7,7 +7,7 @@ import os
 import japan
 from kit import (GOLD, GOLD_LT, Font, Svg, SVGPathPen, corners, crown, embers, frame, gem, laurel, n, plaque, rosette,
                  sheen, width, wrap)
-from suite import APPS, HUB, crest, words
+from suite import APPS, HUB, SECTIONS, slug, crest, words
 from themes import THEMES
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -131,7 +131,7 @@ def hero(mobile):
     return s.save(out("hero" + ("-mobile" if mobile else "")))
 
 
-def heading(slug, title):
+def heading(board, title):
     s = Svg(420, 62, title, T)
     lacquer(s, 12, .5, .5, .6)
     frame(s, 12, 8)
@@ -142,7 +142,7 @@ def heading(slug, title):
     sheen(s, d, "hc", 210 - w / 2, 210 + w / 2, 15, 32, 7, 1, 60)
     for m in (-1, 1):
         s.add(gem(210 + m * (w / 2 + 20), 31, 5))
-    return s.save(out(f"head-{slug}"))
+    return s.save(out(f"head-{board}"))
 
 
 def app_card(i, app):
@@ -165,7 +165,7 @@ def app_card(i, app):
     rule(s, cx, 162, 50, 11)
     for j, line in enumerate(wrap(desc, 13, 130)):
         s.add(s.text(cx, 184 + j * 16, line, 13, "roman", s.c["text"], "middle"))
-    return s.save(out(f"app-{repo.lower()}"))
+    return s.save(out(f"app-{slug(repo).lower()}"))
 
 
 def radar(s, cx, cy, R):
@@ -345,8 +345,8 @@ if __name__ == "__main__":
         hub(m)
         footer(m)
         slots["mobile" if m else "desktop"] = stats_template(m)
-    for slug, t in (("jewel", "The Crown Jewel"), ("collection", "The Royal Collection"), ("armoury", "The Armoury")):
-        heading(slug, t)
+    for board, t in (("jewel", "The Crown Jewel"), *(x[:2] for x in SECTIONS), ("armoury", "The Armoury")):
+        heading(board, t)
     for i, a in enumerate(APPS):
         app_card(i, a)
     for i, a in enumerate(ARMS):

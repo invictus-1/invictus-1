@@ -10,7 +10,7 @@ from fontTools.pens.transformPen import TransformPen
 
 from kit import GOLD_LT, Font, Svg, gem, leaf, n, sheen, width, wrap
 from palace import marble, petals
-from suite import HUB, crest, words
+from suite import HUB, SECTIONS, crest, slug, words
 from switch import QUOTES, TAGLINES
 
 NIGHT, DEEP, PURPLE, VIOLET, LILAC = "#1c0638", "#3b0d72", "#6420ad", "#9a4be0", "#dcc8f3"
@@ -221,7 +221,7 @@ def hero(T, out, apps, mobile):
     s.save(out("hero" + ("-mobile" if mobile else "")))
 
 
-def heading(T, out, slug, title, kj):
+def heading(T, out, board, title, kj):
     """Lacquered signboard."""
     s = Svg(420, 62, title, T)
     shippo(s)
@@ -235,7 +235,7 @@ def heading(T, out, slug, title, kj):
     d = s.outline(x + 66, 37.5, t, 17.5, "bold", "start", 2.2)
     s.add(f'<path d="{d}" fill="url(#au)"/>')
     sheen(s, d, "hc", x + 60, x + 66 + w, 15, 32, 7, 1, 60)
-    s.save(out(f"head-{slug}"))
+    s.save(out(f"head-{board}"))
 
 
 def enso(s, cx, cy, r, i, weight=7.5):
@@ -285,7 +285,7 @@ def app_card(T, out, i, app):
     for x, y, a, b in ((2, 16, 6, 7), (156, 16, 6, 7), (0, 221.5, 8, 13), (156, 221.5, 8, 13)):
         s.add(f'<rect x="{x}" y="{y}" width="{a}" height="{b}" rx="2" fill="url(#auD)" {EDGE}/>')
     s.add("</g></g></g>")
-    s.save(out(f"app-{repo.lower()}"))
+    s.save(out(f"app-{slug(repo).lower()}"))
 
 
 def katana(L):
@@ -444,8 +444,8 @@ def draw(T, out, root, apps, arms, icons, radar, slots):
         feature(T, out, radar, m)
         footer(T, out, m)
         stats_template(T, f"{root}/tools/templates/ivory-stats{'-mobile' if m else ''}.svg", slots["mobile" if m else "desktop"], m)
-    for slug, t, kj in (("jewel", "The Crown Jewel", "至宝"), ("collection", "The Royal Collection", "名品"), ("armoury", "The Armoury", "武庫")):
-        heading(T, out, slug, t, kj)
+    for board, t, kj in (("jewel", "The Crown Jewel", "至宝"), *(x[:3] for x in SECTIONS), ("armoury", "The Armoury", "武庫")):
+        heading(T, out, board, t, kj)
     for i, a in enumerate(apps):
         app_card(T, out, i, a)
     for i, a in enumerate(arms):
