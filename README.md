@@ -27,6 +27,7 @@
 <a href="https://github.com/invictus-1/Tenki"><picture><source media="(max-width: 600px)" srcset="assets/ivory/app-tenki.svg 1.22x"><img src="assets/ivory/app-tenki.svg" alt="Tenki (天気, weather): A window that follows your real sky."></picture></a>
 <a href="https://github.com/invictus-1/Honryuu"><picture><source media="(max-width: 600px)" srcset="assets/ivory/app-honryuu.svg 1.22x"><img src="assets/ivory/app-honryuu.svg" alt="Honryuu (奔流, a rushing stream): Torrents that only flow through a VPN."></picture></a>
 <a href="https://github.com/invictus-1/Akari"><picture><source media="(max-width: 600px)" srcset="assets/ivory/app-akari.svg 1.22x"><img src="assets/ivory/app-akari.svg" alt="Akari (灯り, a light in the night): All the lights of your PC in one place."></picture></a>
+<a href="https://github.com/invictus-1/Sekisho"><picture><source media="(max-width: 600px)" srcset="assets/ivory/app-sekisho.svg 1.22x"><img src="assets/ivory/app-sekisho.svg" alt="Sekisho (関所, the gate on the road): Locks your camera and microphone."></picture></a>
 </p>
 
 <h3 align="center"><img src="assets/ivory/head-armoury.svg" width="420" alt="The Armoury"></h3>

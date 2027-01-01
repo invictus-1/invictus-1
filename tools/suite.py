@@ -20,8 +20,9 @@ APPS = [  # repo, name, kanji, meaning, description (two short lines on a card)
     ("Tenki", "TENKI", "天気", "weather", "A window that follows your real sky."),
     ("Honryuu", "HONRYUU", "奔流", "a rushing stream", "Torrents that only flow through a VPN."),
     ("Akari", "AKARI", "灯り", "a light in the night", "All the lights of your PC in one place."),
+    ("Sekisho", "SEKISHO", "関所", "the gate on the road", "Locks your camera and microphone."),
 ]
-ROWS = (4, 4, 4, 4)  # cards in each row on a wide screen
+ROWS = (4, 4, 4, 5)  # cards in each row on a wide screen
 HUB = ("Seikatsu", "SEIKATSU", "生活", "daily life",
        "One home for the whole suite. Install, update and open every app from one window.", "RUST · JAVASCRIPT")
 MOTTO = "Every app is a petal. Install it, and it blooms."
